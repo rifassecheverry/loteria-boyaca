@@ -11,7 +11,7 @@
 <script>
 const TOTAL=9999, OCC=Math.floor(TOTAL*.25), AVAILABLE=Math.floor(TOTAL*.65), PRICE=30000;
 // Reemplaza este texto por el número de WhatsApp del organizador, con código de país, sin + ni espacios.
-const WHATSAPP_NUMBER='REEMPLAZA_NUMERO';
+const WHATSAPP_NUMBER='573002655472';
 function classify(n){let x=(n*2654435761)>>>0;x^=x>>>13;x=Math.imul(x,1274126177)>>>0;x^=x>>>16;let r=x%100;return r<25?'occupied':r<90?'available':'blocked'}
 const grid=document.getElementById('grid'),search=document.getElementById('search'),summary=document.getElementById('summary'),selected=new Set(),nodes=[];
 for(let n=1;n<=TOTAL;n++){let state=classify(n),el=document.createElement('button');el.type='button';el.className='num'+(state==='occupied'?' occupied':state==='blocked'?' blocked':'');el.textContent=String(n).padStart(4,'0');el.dataset.number=el.textContent;el.disabled=state!=='available';if(state==='available')el.addEventListener('click',()=>{if(selected.has(n)){selected.delete(n);el.classList.remove('selected')}else{selected.add(n);el.classList.add('selected')}update()});grid.appendChild(el);nodes.push(el)}
